@@ -14,7 +14,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result.value;
  console.log('html class:',await ev('document.documentElement.className+" err="+document.documentElement.getAttribute("data-err")'),'docH',await ev('document.documentElement.scrollHeight'));
  let k=0;for(const y of ys.split(',')){
-  await ev(`window.scrollTo(0,${y})`);await sleep(2500);
+  await ev(y[0]=='#'?`document.querySelector('${y}').scrollIntoView()`:`window.scrollTo(0,${y})`);await sleep(2500);
   const r=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`/downloads/nk-${name}${k++}.png`,Buffer.from(r.data,'base64'));
  }
  ch.kill();process.exit(0);

@@ -10,6 +10,10 @@
 <meta property="og:description" content="Darshan timings, Guruvu garu visits, photos and how to reach Naga Kshetram, Jodugullapalem.">
 <meta property="og:image" content="https://itprior-innovations.github.io/naga-kshetram-demo/img/cover.jpg">
 <meta name="theme-color" content="#3d0a13">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Naga Kshetram">
 <link rel="preload" as="image" href="img/shrine.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,6 +167,17 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
 .fly-bar{position:absolute;left:8%;right:8%;bottom:34px;height:2px;background:rgba(212,164,55,.25);z-index:3}.fly-bar i{display:block;height:100%;width:0;background:#d4a437}
 @media(prefers-reduced-motion:reduce){#fly{display:none}}
 .no3d #fly{display:none}
+.live{max-width:640px;margin:-8px auto 26px;text-align:center;color:var(--maroon)}
+.live div{margin:4px 0}#lv1{font-size:15px;opacity:.85}#lv2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600}
+.gnow{display:none;margin-top:10px;padding:8px 14px;border:1px solid var(--gold);background:#fff7de;font-weight:600}.gnow.on{display:inline-block}
+.days b.today{outline:2px solid #d4a437;outline-offset:2px}
+#donate{background:#3d0a13;color:#f6dd9c;padding:70px 0}
+.dcard{max-width:760px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;border:1px solid #d4a437;padding:28px;background:#4a0f1b}
+.dcard .qr{background:#fff;padding:14px;width:min(240px,70vw)}.dcard .qr img{display:block;width:100%;height:auto}
+.dcard h3{font-family:'Cormorant Garamond',serif;font-size:30px;margin:0 0 8px;color:#f3d27a}.dcard p{margin:6px 0;line-height:1.6}
+.dcard .upi{font-family:monospace;font-size:15px;color:#fff4d6;word-break:break-all}
+.dcard .btn{margin-top:12px}
+@media(max-width:640px){#donate .in{padding:0 16px}.dcard{grid-template-columns:1fr;justify-items:center;text-align:center}}
 </style>
 </head>
 <body>
@@ -218,6 +233,7 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
       <p data-k="t1p">Every day, morning and evening. Guruvu garu visits on Saturday, Sunday and Monday.</p>
     </div>
     <div class="status"><div class="pill" id="pill"><span class="dot"></span><span id="ptxt">Checking</span></div></div>
+    <div class="live" id="live"><div id="lv1"></div><div id="lv2"></div><div class="gnow" id="lv3"></div></div>
     <div class="cards rv d1">
       <div class="card">
         <h3 data-k="t2">Daily</h3>
@@ -267,6 +283,21 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
 
 
 
+<section id="donate" hidden>
+  <div class="in">
+    <div class="head rv"><h2 data-k="dn1" style="color:#f3d27a">Offer a donation</h2><p data-k="dn2" style="color:#f6dd9c">Scan with any UPI app. The money goes straight to the temple.</p></div>
+    <div class="dcard rv d1">
+      <div class="qr"><img id="qrimg" alt="UPI QR code for the temple donation" width="240" height="240"></div>
+      <div>
+        <h3 id="dname"></h3>
+        <p><span data-k="dn3">UPI ID:</span> <span class="upi" id="dupi"></span></p>
+        <p data-k="dn4">Open any UPI app, scan the code, enter an amount of your choice.</p>
+        <a class="btn pri" id="dpay" href="#" data-k="dn5">Pay with UPI app</a> <button class="btn" id="dcopy" data-k="dn6" style="color:#f6dd9c;border-color:#d4a437;background:transparent">Copy UPI ID</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="visit" id="visit">
   <div class="in vgrid">
     <img src="img/mural.webp" alt="Naga Kshetram wall mural">
@@ -300,7 +331,7 @@ te:{
 eye:"జోడుగుళ్లపాలెం, విశాఖపట్నం",sub:"శ్రీ సుబ్రహ్మణ్య నాగ ఆలయం. చెట్ల మధ్య ప్రశాంతమైన క్షేత్రం, వెనుక కొండ. దర్శన సమయాలు, గురువు గారు వచ్చే రోజులు, ఫోటోలు, ఎలా రావాలో ఒకే పేజీలో.",
 b1:"సమయాలు చూడండి",b2:"ఎలా రావాలి",cap:"జోడుగుళ్లపాలెంలోని క్షేత్రం",
 n1:"సమయాలు",n2:"గ్యాలరీ",n3:"ప్రకటనలు",n4:"దగ్గరలో",n5:"సందర్శన",
-scr:"లోపలికి నడవడానికి కిందికి జరపండి",call:"ఆలయానికి కాల్ చేయండి: +91 99122 38386",t1:"దర్శన సమయాలు",nl1:"ప్రతిరోజు",nl2:"ప్రతివారం",t1p:"ప్రతిరోజూ ఉదయం, సాయంత్రం. గురువు గారు శని, ఆది, సోమవారాల్లో వస్తారు.",
+scr:"లోపలికి నడవడానికి కిందికి జరపండి",call:"ఆలయానికి కాల్ చేయండి: +91 99122 38386",dn1:"దానం సమర్పించండి",dn2:"ఏ UPI యాప్‌తోనైనా స్కాన్ చేయండి. డబ్బు నేరుగా ఆలయానికి వెళ్తుంది.",dn3:"UPI ఐడి:",dn4:"ఏదైనా UPI యాప్ తెరిచి, కోడ్ స్కాన్ చేసి, మీ ఇష్టమైన మొత్తం ఇవ్వండి.",dn5:"UPI యాప్‌తో చెల్లించండి",dn6:"UPI ఐడి కాపీ",t1:"దర్శన సమయాలు",nl1:"ప్రతిరోజు",nl2:"ప్రతివారం",t1p:"ప్రతిరోజూ ఉదయం, సాయంత్రం. గురువు గారు శని, ఆది, సోమవారాల్లో వస్తారు.",
 t2:"ప్రతిరోజు",t2n:"ఆలయం గోడపై రాసినట్లు. భారత కాలమానం.",t3:"గురువు గారి రాక",
 g1:"గ్యాలరీ",g1p:"ఆలయంలో తీసిన ఫోటోలు. పెద్దగా చూడటానికి తాకండి.",gc1:"దారి నుండి చూసిన క్షేత్రం",c1:"నల్ల రాతి శివలింగం, పూలతో",c2:"వెనుక ఎర్ర తెరతో నాగ విగ్రహం",c3:"బంగారు రంగు గోపురంతో చిన్న గుడి",c4:"గుడుల దగ్గర డమరుకంతో త్రిశూలం",c5:"సింహంపై చెక్కిన రాతి విగ్రహం",c6:"వెదురు నీడలో రాతి వేదికపై లింగం",gc2:"ఆలయం గోడపై చిత్రం",gs:"మరిన్ని ఫోటోలు, ఉత్సవ వీడియోలు ఇక్కడ చేరుస్తాం.",
 n6:"ప్రకటనలు",n6p:"ఆలయంలో రోజూ సమయాలు, గురువు గారి రాక.",
@@ -325,11 +356,29 @@ function tick(){var n=ist(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
  var inv=on.indexOf(d)>-1&&m>=540&&m<840;var el=document.getElementById('nextv');
  if(inv)el.textContent=lang=='te'?'ఈ రోజు గురువు గారి రాక సమయం.':'Today is a visit day, within the visit hours.';
  else{var k=0;for(;k<7;k++){var dd=(d+k)%7;if(on.indexOf(dd)>-1&&!(k==0&&m>=840))break}var nm=lang=='te'?DT[(d+k)%7]:DN[(d+k)%7];el.textContent=(lang=='te'?'తదుపరి రాక: ':'Next visit day: ')+(k==0?(lang=='te'?'ఈ రోజు':'today'):nm)+'.'}}
-buildTicker();tick();setInterval(tick,60000);
+function liveUpdate(){var n=ist(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),te=lang=='te';
+ var S=[[360,720],[1020,1200]],full=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],fullT=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
+ function hm(x){var h=Math.floor(x/60),mm=x%60;return te?(h>0?h+' గం ':'')+mm+' ని':(h>0?h+'h ':'')+mm+'m'}
+ document.getElementById('lv1').textContent=(te?'ఈ రోజు, '+fullT[d]+': ':'Today, '+full[d]+': ')+(te?'ఉదయం 6 నుండి 12, సాయంత్రం 5 నుండి 8':'6 AM to 12 noon, 5 PM to 8 PM');
+ var msg='';
+ if(m>=360&&m<720)msg=te?'ఉదయం దర్శనం ఇప్పుడు. '+hm(720-m)+'లో ముగుస్తుంది.':'Morning darshan now. Closes in '+hm(720-m)+'.';
+ else if(m>=1020&&m<1200)msg=te?'సాయంత్రం దర్శనం ఇప్పుడు. '+hm(1200-m)+'లో ముగుస్తుంది.':'Evening darshan now. Closes in '+hm(1200-m)+'.';
+ else if(m<360)msg=te?'ఉదయం దర్శనం '+hm(360-m)+'లో మొదలవుతుంది.':'Morning darshan opens in '+hm(360-m)+'.';
+ else if(m<1020)msg=te?'సాయంత్రం దర్శనం '+hm(1020-m)+'లో మొదలవుతుంది.':'Evening darshan opens in '+hm(1020-m)+'.';
+ else msg=te?'ఈ రోజు దర్శనం ముగిసింది. రేపు ఉదయం 6 కి తెరుస్తారు.':'Darshan is over for today. Opens tomorrow at 6 AM.';
+ document.getElementById('lv2').textContent=msg;
+ var g=document.getElementById('lv3'),gd=[6,0,1].indexOf(d)>-1;
+ if(gd&&m>=540&&m<840){g.className='gnow on';g.textContent=te?'గురువు గారు ఈ రోజు ఉన్నారు, మధ్యాహ్నం 2 వరకు.':'Guruvu garu is here today, until 2 PM.'}
+ else if(gd&&m<540){g.className='gnow on';g.textContent=te?'గురువు గారు ఈ రోజు ఉదయం 9 కి వస్తారు.':'Guruvu garu visits today from 9 AM.'}
+ else g.className='gnow';
+ document.querySelectorAll('#days b').forEach(function(b,i){b.classList.toggle('today',[1,2,3,4,5,6,0][i]==d)});
+}
+var _tk=tick;tick=function(){_tk();liveUpdate()};
+buildTicker();tick();setInterval(tick,30000);
 var aud=document.getElementById('aud'),sb=document.getElementById('snd');
 function sndLabel(){var on=!aud.paused;sb.setAttribute('aria-pressed',on);sb.textContent=lang=='te'?(on?T.te.sndon:T.te.snd):(on?'Temple sound: on':'Temple sound: off')}
 sb.onclick=function(){if(aud.paused){aud.volume=.5;aud.play().then(sndLabel).catch(sndLabel)}else{aud.pause();sndLabel()}};
-var _sl=setLang;setLang=function(l){_sl(l);sndLabel();if(window.__flyCap)__flyCap()};
+var _sl=setLang;setLang=function(l){_sl(l);sndLabel();if(window.__flyCap)__flyCap();if(typeof liveUpdate=="function")liveUpdate()};
 var lb=document.getElementById('lb');lb.onclick=function(){lb.classList.remove('on')};
 
 (function(){
@@ -354,6 +403,24 @@ document.getElementById('nx').onclick=function(e){e.stopPropagation();show(ci+1)
 var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(ci+(dx<0?1:-1))});
 document.addEventListener('keydown',function(e){if(e.key=='Escape')lb.classList.remove('on');if(lb.classList.contains('on')){if(e.key=='ArrowRight')show(ci+1);if(e.key=='ArrowLeft')show(ci-1)}});
 })();
+</script>
+
+<script src="lib/qrcode.js"></script>
+<script>
+// Set the temple's real UPI ID here. While empty, the donation card stays hidden.
+var UPI={id:"",name:"Naga Kshetram"};
+(function(){
+ if(/[?&]preview=1/.test(location.search)&&!UPI.id){UPI={id:"preview@upi",name:"Preview only, not a real ID"}}
+ if(!UPI.id)return;
+ var sec=document.getElementById('donate');sec.hidden=false;
+ var url='upi://pay?pa='+encodeURIComponent(UPI.id)+'&pn='+encodeURIComponent(UPI.name)+'&cu=INR';
+ var q=qrcode(0,'M');q.addData(url);q.make();document.getElementById('qrimg').src=q.createDataURL(8,0);
+ document.getElementById('dname').textContent=UPI.name;document.getElementById('dupi').textContent=UPI.id;
+ document.getElementById('dpay').href=url;
+ document.getElementById('dcopy').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(UPI.id):Promise.reject()).then(function(){b.textContent=lang=='te'?'కాపీ అయింది':'Copied'}).catch(function(){})};
+ var nav=document.querySelector('nav ul, .nav ul, header ul');
+})();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 </script>
 <script type="module">
 (async function(){
