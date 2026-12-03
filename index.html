@@ -85,6 +85,8 @@ section{padding:70px 22px}
 .rail figure{flex:0 0 min(340px,78vw);scroll-snap-align:center;background:var(--maroon2);border:1px solid var(--gold);padding:10px;cursor:zoom-in}
 .rail img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .rail figcaption{padding:10px 4px 2px;color:#f0dcc0;font-size:15px}
+.rail .vid.wide{flex:0 0 min(560px,86vw)}.rail .vid.wide video{aspect-ratio:16/9}
+.rail .vid{cursor:default}.rail .vid{flex:0 0 min(260px,70vw);scroll-snap-align:center}.rail .vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border:1px solid var(--gold)}
 .rail .soon{flex:0 0 min(340px,78vw);scroll-snap-align:center;border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold2);padding:30px;min-height:300px}
 .snd{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--maroon2);color:var(--gold2);border:1px solid var(--gold);padding:10px 16px;font-family:inherit;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .snd[aria-pressed=true]{background:var(--gold);color:var(--maroon2)}
@@ -216,10 +218,20 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
 
 <section class="gal" id="gallery">
   <div class="in">
-    <div class="head rv"><h2 data-k="g1">Gallery</h2><p data-k="g1p">Photos taken at the temple. Tap a photo to see it larger.</p></div>
+    <div class="head rv"><h2 data-k="g1">Gallery</h2><p data-k="g1p">Photos and films taken at the temple. Tap a photo to see it larger.</p></div>
     <div class="rail">
       <figure><img src="img/shrine.webp" alt="The Naga Kshetram shrine with a golden dome and a hill behind" loading="lazy"><figcaption data-k="gc1">The shrine, seen from the path</figcaption></figure>
       <figure><img src="img/mural.webp" alt="Wall mural reading Naga Kshetram in Telugu, with images of Shiva and Naga stones" loading="lazy"><figcaption data-k="gc2">The wall mural at the temple</figcaption></figure>
+      <figure><img src="img/p1.webp" alt="Black stone lingam with flowers at the temple" loading="lazy"><figcaption>Black stone lingam with flowers at the temple</figcaption></figure>
+      <figure><img src="img/p4.webp" alt="Naga idol with red curtain behind" loading="lazy"><figcaption>Naga idol with red curtain behind</figcaption></figure>
+      <figure><img src="img/s2.webp" alt="The small shrine with a golden dome" loading="lazy"><figcaption>The small shrine with a golden dome</figcaption></figure>
+      <figure><img src="img/p3.webp" alt="Trishul with damaru near the shrines" loading="lazy"><figcaption>Trishul with damaru near the shrines</figcaption></figure>
+      <figure><img src="img/p2.webp" alt="Carved stone figure on a lion" loading="lazy"><figcaption>Carved stone figure on a lion</figcaption></figure>
+      <figure><img src="img/s1.webp" alt="Lingam on a stone platform under bamboo shade" loading="lazy"><figcaption>Lingam on a stone platform under bamboo shade</figcaption></figure>
+      <figure class="vid wide"><video controls preload="none" playsinline poster="img/temple-wide-poster.jpg" src="img/temple-wide.mp4" aria-label="The shrines, a one minute film"></video><figcaption>The shrines, a one minute film</figcaption></figure>
+      <figure class="vid"><video controls preload="none" playsinline poster="img/temple-walk-poster.jpg" src="img/temple-walk.mp4" aria-label="A walk around the shrines"></video><figcaption>A walk around the shrines</figcaption></figure>
+      <figure class="vid"><video controls preload="none" playsinline poster="img/temple-reel-poster.jpg" src="img/temple-reel.mp4" aria-label="Short reel"></video><figcaption>Short reel</figcaption></figure>
+      <figure class="vid"><video controls preload="none" playsinline poster="img/temple-short-poster.jpg" src="img/temple-short.mp4" aria-label="Short film"></video><figcaption>Short film</figcaption></figure>
       <div class="soon" data-k="gs">More HD photos and festival videos will be added here.</div>
     </div>
   </div>
