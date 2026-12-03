@@ -572,8 +572,8 @@ for(var li=0;li<items.length;li++){
  var wk=new THREE.Mesh(new THREE.CylinderGeometry(.012,.015,.1,8),new THREE.MeshStandardMaterial({color:0x1a0f08,roughness:1}));wk.position.set(.25,.2,0);wk.rotation.z=-.7;lg.add(wk);
  var fl=new THREE.Sprite(new THREE.SpriteMaterial({map:ftex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));fl.scale.set(.26,.5,1);fl.position.set(.27,.42,0);lg.add(fl);flames.push(fl);
  var hl=new THREE.Sprite(new THREE.SpriteMaterial({map:gtex,blending:THREE.AdditiveBlending,transparent:true,opacity:.55,depthWrite:false}));hl.scale.set(1.6,1.6,1);hl.position.set(.27,.42,-.05);lg.add(hl);flames.push(hl);hl.userData.halo=1;
- lg.scale.setScalar(mobile0?.95:1.35);lg.rotation.y=-sd*.5;
- lg.position.set(sd*(mobile0?.7:1.5),-1.62,-(li+1)*GAP+(mobile0?4:3.5));sc.add(lg);lg.userData.sd=sd;lamps.push(lg);
+ lg.scale.setScalar(mobile0?.55:1.35);lg.rotation.y=-sd*.5;
+ lg.position.set(sd*(mobile0?.95:1.5),-1.62,-(li+1)*GAP+(mobile0?4:3.5));sc.add(lg);lg.userData.sd=sd;lamps.push(lg);
 }
 
 // ---- Naga: cobra that crawls across the screen with scroll, rears up with a spread hood
@@ -614,7 +614,7 @@ function snakeUpdate(tt,prog,mob){
  var hx=hood.position.x+Math.sin(sw*.2)*.2,hy=hood.position.y+.72*.93,hz=hood.position.z+.24;shead.position.set(hx,hy,hz);shead.rotation.y=sw*.2;
  e1.position.set(hx-.16,hy+.09,hz+.2);e2.position.set(hx+.16,hy+.09,hz+.2);
  tg.visible=Math.sin(tt*4.5)>.4;tg.position.set(hx,hy-.06,hz+.52);
- var tl=mob?{x:-.62+prog*1.05,y:-1.45,s:.3}:{x:-5.2+prog*8.2,y:-4.6,s:1.2};
+ var tl=mob?{x:-.5+prog*1.0,y:-1.4,s:.42}:{x:-5.2+prog*8.2,y:-4.6,s:1.2};
  snake.position.set(tl.x,tl.y,mob?-4:-12);snake.scale.setScalar(tl.s);snake.rotation.y=-.15+Math.sin(prog*7)*.2;
  beads.forEach(function(g,i){g.rotation.z=Math.sin(tt*2.3+i*1.7)*.5*g.userData.q});
 }
@@ -626,7 +626,7 @@ var l2=new THREE.PointLight(0xff6a3a,6,10);l2.position.set(-2,-1,1);cam.add(l2);
 function layout(){
  var w=W(),h=H(),mob=w<700;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=mob?72:55;cam.updateProjectionMatrix();
  tr.scale.setScalar(mob?.46:.66);tr.position.set(mob?.8:3.2,mob?-.9:-.35,mob?-3.6:-4.2);
- lamps.forEach(function(l){l.position.x=l.userData.sd*(mob?.7:1.5)});planes.forEach(function(g){var s=g.userData.side;g.position.x=s*(mob?.35:2.7);g.rotation.y=-s*(mob?.1:.22);g.scale.setScalar(mob?.72:1)});
+ lamps.forEach(function(l){l.position.x=l.userData.sd*(mob?.95:1.5)});planes.forEach(function(g){var s=g.userData.side;g.position.x=s*(mob?.35:2.7);g.rotation.y=-s*(mob?.1:.22);g.scale.setScalar(mob?.72:1)});
 }
 layout();addEventListener('resize',layout);
 var prog=0,tgt=0,mx=0,my=0,tmx=0,tmy=0,vis=true;
