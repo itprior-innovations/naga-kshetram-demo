@@ -602,7 +602,7 @@ var tg=new THREE.Group(),tm=new THREE.MeshBasicMaterial({color:0xc2182b,fog:fals
 snake.position.set(-6,-3,-12);snake.rotation.x=.3;cam.add(snake);
 var SPT=[];for(var i=0;i<29;i++)SPT.push(new THREE.Vector3());var SCV=new THREE.CatmullRomCurve3(SPT,false,'centripetal');
 function snakeUpdate(tt,prog,mob){
- if(cobra){var cs=mob?.95:2.9;var cx=mob?-.08+prog*.16:-2.6+prog*5.2;var cy=mob?-.15+Math.sin(tt*.9)*.01:-.75;
+ if(cobra){var cs=mob?.82:2.9;var cx=mob?-.13+prog*.05:-2.6+prog*5.2;var cy=mob?-.3+Math.sin(tt*.9)*.01:-.75;
   cobra.position.set(cx,cy,mob?-1.2:-3.4);cobra.scale.setScalar(cs*(1+Math.sin(tt*1.1)*.015));cobra.rotation.y=(window.__ry!=null?window.__ry:.6+Math.sin(tt*.45)*1.3);cobra.rotation.z=Math.sin(tt*.9)*.03;
   if(tongue){var fl=Math.sin(tt*3.2),ex=location.search.indexOf('tg')>0?1:fl>-.05?Math.min(1,(fl+.05)*5):0;tongue.scale.set(1,1,Math.max(.001,ex));tongue.visible=ex>0}
   beads.forEach(function(g,i){g.rotation.z=Math.sin(tt*2.3+i*1.7)*.5*g.userData.q});return}
@@ -643,7 +643,7 @@ var l1=new THREE.PointLight(0xffc766,18,14);l1.position.set(2,2,1);cam.add(l1);
 var l2=new THREE.PointLight(0xff6a3a,6,10);l2.position.set(-2,-1,1);cam.add(l2);
 function layout(){
  var w=W(),h=H(),mob=w<700;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=mob?72:55;cam.updateProjectionMatrix();
- tr.scale.setScalar(mob?.46:.66);tr.position.set(mob?.8:3.2,mob?-.65:-.35,mob?-3.6:-4.2);
+ tr.scale.setScalar(mob?.38:.66);tr.position.set(mob?.9:3.2,mob?-.25:-.35,mob?-3.6:-4.2);
  lamps.forEach(function(l){l.position.x=l.userData.sd*(mob?.95:1.5)});planes.forEach(function(g){var s=g.userData.side;g.position.x=s*(mob?.35:2.7);g.rotation.y=-s*(mob?.1:.22);g.scale.setScalar(mob?.72:1)});
 }
 layout();addEventListener('resize',layout);
