@@ -149,6 +149,20 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
 .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--maroon2);color:var(--gold2);border:1px solid var(--gold);padding:8px 18px;font-size:14px;opacity:0;transition:.3s;z-index:70;pointer-events:none}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.ticker .track{animation:none}}
+#fly{position:relative;height:520vh;background:#2a0710}
+#fly .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#c3{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kolam{position:absolute;left:0;right:0;height:22px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M22 2 L32 11 L22 20 L12 11Z' fill='none' stroke='%23d4a437' stroke-width='1.6'/%3E%3Ccircle cx='22' cy='11' r='2.2' fill='%23d4a437'/%3E%3Ccircle cx='2' cy='11' r='1.6' fill='%23d4a437'/%3E%3Ccircle cx='42' cy='11' r='1.6' fill='%23d4a437'/%3E%3C/svg%3E") repeat-x center/44px 22px}
+.kolam.top{top:56px;background-color:rgba(42,7,16,.55)}.kolam.bot{bottom:0;background-color:rgba(42,7,16,.7)}
+.fly-title{position:absolute;left:0;right:0;top:34%;text-align:center;z-index:2;color:#f6dd9c;pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.7);will-change:opacity,transform}
+.ft-te{font-family:'Mallanna','Noto Serif Telugu',serif;font-size:clamp(54px,11vw,150px);line-height:1.05;color:#f3d27a}
+.ft-en{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3vw,38px);letter-spacing:.35em;text-transform:uppercase;margin-top:8px}
+.ft-hint{margin-top:26px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;animation:hint 2s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(8px);opacity:.4}}
+.fly-cap{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:2;color:#fff4d6;font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.2vw,34px);padding:0 20px;text-shadow:0 2px 18px #000;pointer-events:none;transition:opacity .35s}
+.fly-bar{position:absolute;left:8%;right:8%;bottom:34px;height:2px;background:rgba(212,164,55,.25);z-index:3}.fly-bar i{display:block;height:100%;width:0;background:#d4a437}
+@media(prefers-reduced-motion:reduce){#fly{display:none}}
+.no3d #fly{display:none}
 </style>
 </head>
 <body>
@@ -184,6 +198,16 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
     </div>
   </div>
 </header>
+
+<section id="fly" aria-label="A walk through the temple in photos">
+  <div class="stick">
+    <canvas id="c3"></canvas>
+    <div class="kolam top"></div><div class="kolam bot"></div>
+    <div class="fly-title" id="ftitle"><div class="ft-te">నాగ క్షేత్రం</div><div class="ft-en">Naga Kshetram</div><div class="ft-hint" data-k="scr">Scroll to walk in</div></div>
+    <div class="fly-cap" id="fcap"></div>
+    <div class="fly-bar"><i id="fbar"></i></div>
+  </div>
+</section>
 
 <div class="kavi"></div>
 
@@ -221,12 +245,12 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
     <div class="rail">
       <figure><img src="img/shrine.webp" alt="The Naga Kshetram shrine with a golden dome and a hill behind" loading="lazy"><figcaption data-k="gc1">The shrine, seen from the path</figcaption></figure>
       <figure><img src="img/mural.webp" alt="Wall mural reading Naga Kshetram in Telugu, with images of Shiva and Naga stones" loading="lazy"><figcaption data-k="gc2">The wall mural at the temple</figcaption></figure>
-      <figure><img src="img/p1.webp" alt="Black stone lingam with flowers at the temple" loading="lazy"><figcaption data-k="v1">Black stone lingam with flowers at the temple</figcaption></figure>
-      <figure><img src="img/p4.webp" alt="Naga idol with red curtain behind" loading="lazy"><figcaption data-k="v2">Naga idol with red curtain behind</figcaption></figure>
-      <figure><img src="img/s2.webp" alt="The small shrine with a golden dome" loading="lazy"><figcaption data-k="v3">The small shrine with a golden dome</figcaption></figure>
-      <figure><img src="img/p3.webp" alt="Trishul with damaru near the shrines" loading="lazy"><figcaption data-k="v4">Trishul with damaru near the shrines</figcaption></figure>
-      <figure><img src="img/p2.webp" alt="Carved stone figure on a lion" loading="lazy"><figcaption data-k="v5">Carved stone figure on a lion</figcaption></figure>
-      <figure><img src="img/s1.webp" alt="Lingam on a stone platform under bamboo shade" loading="lazy"><figcaption data-k="v6">Lingam on a stone platform under bamboo shade</figcaption></figure>
+      <figure><img src="img/p1.webp" alt="Black stone lingam with flowers at the temple" loading="lazy"><figcaption data-k="c1">Black stone lingam with flowers at the temple</figcaption></figure>
+      <figure><img src="img/p4.webp" alt="Naga idol with red curtain behind" loading="lazy"><figcaption data-k="c2">Naga idol with red curtain behind</figcaption></figure>
+      <figure><img src="img/s2.webp" alt="The small shrine with a golden dome" loading="lazy"><figcaption data-k="c3">The small shrine with a golden dome</figcaption></figure>
+      <figure><img src="img/p3.webp" alt="Trishul with damaru near the shrines" loading="lazy"><figcaption data-k="c4">Trishul with damaru near the shrines</figcaption></figure>
+      <figure><img src="img/p2.webp" alt="Carved stone figure on a lion" loading="lazy"><figcaption data-k="c5">Carved stone figure on a lion</figcaption></figure>
+      <figure><img src="img/s1.webp" alt="Lingam on a stone platform under bamboo shade" loading="lazy"><figcaption data-k="c6">Lingam on a stone platform under bamboo shade</figcaption></figure>
     </div>
   </div>
 </section>
@@ -253,7 +277,7 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
         <li data-k="v3">Darshan: 6 AM to 12 noon and 5 PM to 8 PM, as written on the temple wall board.</li>
         <li data-k="v4">Landmark: Beach Road, near Kailasagiri, Jodugullapalem.</li>
       </ul>
-      <a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Naga+Devatha+Temple&query_place_id=ChIJPy2k6k5bOToR7ZgwLbS4bVA" data-k="v5">Open on Google Maps</a>
+      <a class="btn pri" href="tel:+919912238386" data-k="call">Call the temple: +91 99122 38386</a> <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Naga+Devatha+Temple&query_place_id=ChIJPy2k6k5bOToR7ZgwLbS4bVA" data-k="v5">Open on Google Maps</a>
     </div>
     <div style="grid-column:1/-1"><iframe title="Map: Jodugullapalem, Beach Road, Visakhapatnam" loading="lazy" style="width:100%;height:320px;border:6px solid #fff;box-shadow:0 8px 24px rgba(60,20,10,.2)" src="https://www.openstreetmap.org/export/embed.html?bbox=83.3459%2C17.7505%2C83.3559%2C17.7565&amp;layer=mapnik&amp;marker=17.7534681%2C83.350949"></iframe></div>
   </div>
@@ -276,14 +300,14 @@ te:{
 eye:"జోడుగుళ్లపాలెం, విశాఖపట్నం",sub:"శ్రీ సుబ్రహ్మణ్య నాగ ఆలయం. చెట్ల మధ్య ప్రశాంతమైన క్షేత్రం, వెనుక కొండ. దర్శన సమయాలు, గురువు గారు వచ్చే రోజులు, ఫోటోలు, ఎలా రావాలో ఒకే పేజీలో.",
 b1:"సమయాలు చూడండి",b2:"ఎలా రావాలి",cap:"జోడుగుళ్లపాలెంలోని క్షేత్రం",
 n1:"సమయాలు",n2:"గ్యాలరీ",n3:"ప్రకటనలు",n4:"దగ్గరలో",n5:"సందర్శన",
-t1:"దర్శన సమయాలు",nl1:"ప్రతిరోజు",nl2:"ప్రతివారం",t1p:"ప్రతిరోజూ ఉదయం, సాయంత్రం. గురువు గారు శని, ఆది, సోమవారాల్లో వస్తారు.",
+scr:"లోపలికి నడవడానికి కిందికి జరపండి",call:"ఆలయానికి కాల్ చేయండి: +91 99122 38386",t1:"దర్శన సమయాలు",nl1:"ప్రతిరోజు",nl2:"ప్రతివారం",t1p:"ప్రతిరోజూ ఉదయం, సాయంత్రం. గురువు గారు శని, ఆది, సోమవారాల్లో వస్తారు.",
 t2:"ప్రతిరోజు",t2n:"ఆలయం గోడపై రాసినట్లు. భారత కాలమానం.",t3:"గురువు గారి రాక",
-g1:"గ్యాలరీ",g1p:"ఆలయంలో తీసిన ఫోటోలు. పెద్దగా చూడటానికి తాకండి.",gc1:"దారి నుండి చూసిన క్షేత్రం",v1:"నల్ల రాతి శివలింగం, పూలతో",v2:"వెనుక ఎర్ర తెరతో నాగ విగ్రహం",v3:"దర్శనం: ఉదయం 6 నుండి మధ్యాహ్నం 12 వరకు, సాయంత్రం 5 నుండి రాత్రి 8 వరకు (ఆలయం గోడపై రాసినట్లు).",v4:"గుడుల దగ్గర డమరుకంతో త్రిశూలం",v5:"సింహంపై చెక్కిన రాతి విగ్రహం",v6:"వెదురు నీడలో రాతి వేదికపై లింగం",v7:"క్షేత్రం, ఒక నిమిషం వీడియో",v8:"గుడుల చుట్టూ నడక",v9:"చిన్న రీల్",v10:"చిన్న వీడియో",gc2:"ఆలయం గోడపై చిత్రం",gs:"మరిన్ని ఫోటోలు, ఉత్సవ వీడియోలు ఇక్కడ చేరుస్తాం.",
+g1:"గ్యాలరీ",g1p:"ఆలయంలో తీసిన ఫోటోలు. పెద్దగా చూడటానికి తాకండి.",gc1:"దారి నుండి చూసిన క్షేత్రం",c1:"నల్ల రాతి శివలింగం, పూలతో",c2:"వెనుక ఎర్ర తెరతో నాగ విగ్రహం",c3:"బంగారు రంగు గోపురంతో చిన్న గుడి",c4:"గుడుల దగ్గర డమరుకంతో త్రిశూలం",c5:"సింహంపై చెక్కిన రాతి విగ్రహం",c6:"వెదురు నీడలో రాతి వేదికపై లింగం",gc2:"ఆలయం గోడపై చిత్రం",gs:"మరిన్ని ఫోటోలు, ఉత్సవ వీడియోలు ఇక్కడ చేరుస్తాం.",
 n6:"ప్రకటనలు",n6p:"ఆలయంలో రోజూ సమయాలు, గురువు గారి రాక.",
 ne1:"దర్శనం ఉదయం 6 నుండి మధ్యాహ్నం 12 వరకు, సాయంత్రం 5 నుండి రాత్రి 8 వరకు.",ne2:"గురువు గారు ప్రతి శని, ఆది, సోమవారాల్లో ఉదయం 9 నుండి మధ్యాహ్నం 2 వరకు వస్తారు.",ne3:"గురువు గారి రాకలో మార్పు ఇక్కడ తెలుస్తుంది.",
 s1:"దగ్గరలోని దుకాణాలు",s1p:"పూజా సామగ్రి, పూలు, ప్రసాదం. దుకాణం సొంత ఫోన్ నంబర్‌తో ఉచితంగా చేరుస్తాం.",
 s2:"పూజా సామగ్రి",s2p:"మీ దుకాణం పేరు, సమయాలు, ఫోన్ నంబర్ ఇక్కడ చేర్చవచ్చు.",s3:"పూలు, మాలలు",s3p:"భక్తులు లోపలికి వెళ్లే దారిలో మిమ్మల్ని కనుగొంటారు.",s4:"స్వీట్లు, టీ",s4p:"మీరు ఏం అమ్ముతారో, ఎప్పుడు తెరిచి ఉంటారో చెప్పండి.",
-v1:"ఆలయ సందర్శన",v2:"ప్రదేశం: నాగ క్షేత్రం, జోడుగుళ్లపాలెం, విశాఖపట్నం.",v3:"రాకముందు సమయాలు సరిచూడండి, ఇంకా ధృవీకరణ కాలేదు.",v4:"గుర్తు: బీచ్ రోడ్, కైలాసగిరి దగ్గర, జోడుగుళ్లపాలెం. పార్కింగ్: ఆలయం ధృవీకరించిన తర్వాత చేర్చుతాం.",v5:"గూగుల్ మ్యాప్స్‌లో చూడండి",
+v1:"ఆలయ సందర్శన",v2:"ప్రదేశం: నాగ క్షేత్రం, జోడుగుళ్లపాలెం, విశాఖపట్నం.",v3:"దర్శనం: ఉదయం 6 నుండి మధ్యాహ్నం 12 వరకు, సాయంత్రం 5 నుండి రాత్రి 8 వరకు (ఆలయం గోడపై రాసినట్లు).",v4:"గుర్తు: బీచ్ రోడ్, కైలాసగిరి దగ్గర, జోడుగుళ్లపాలెం.",v5:"గూగుల్ మ్యాప్స్‌లో చూడండి",
 f1:"వాట్సాప్‌లో ఆలయ వార్తలు",f2:"సమయాలు, ప్రత్యేక రోజులు మారినప్పుడు ఒక చిన్న సందేశం. గ్రూప్ లేదు, ఫార్వర్డ్‌లు లేవు, మీ నంబర్ గోప్యం.",f3:"వాట్సాప్ ఛానల్ త్వరలో",
 a1:"సందర్శన రోజులను క్యాలెండర్‌లో చేర్చండి",a2:"వాట్సాప్‌లో పంపండి",a3:"లింక్ కాపీ",hint:"నమూనా లిస్టింగ్ చూడటానికి తాకండి",e1:"ఈవెంట్ పోస్టర్లు",e1p:"ప్రత్యేక రోజులకు ఆలయం సొంత ఫోటోలతో పోస్టర్ సిద్ధం.",e2:"ప్రత్యేక రోజును ఒక్క తాకుతో పంచండి",e3:"తేదీ, సమయం ఒకసారి పంపండి. వాట్సాప్ స్టేటస్, ఈ పేజీలోని ప్రకటన కోసం ఇంగ్లీష్, తెలుగులో పోస్టర్ చేస్తాం.",e4:"ఈ పోస్టర్ నమూనా మాత్రమే. తేదీలు ప్రకటించలేదు.",snd:"ఆలయ ధ్వని: ఆఫ్",sndon:"ఆలయ ధ్వని: ఆన్",fd:"ఇది డెమో పేజీ. వివరాలను ఆలయంతో ధృవీకరిస్తున్నాం."}
 };
@@ -305,7 +329,7 @@ buildTicker();tick();setInterval(tick,60000);
 var aud=document.getElementById('aud'),sb=document.getElementById('snd');
 function sndLabel(){var on=!aud.paused;sb.setAttribute('aria-pressed',on);sb.textContent=lang=='te'?(on?T.te.sndon:T.te.snd):(on?'Temple sound: on':'Temple sound: off')}
 sb.onclick=function(){if(aud.paused){aud.volume=.5;aud.play().then(sndLabel).catch(sndLabel)}else{aud.pause();sndLabel()}};
-var _sl=setLang;setLang=function(l){_sl(l);sndLabel()};
+var _sl=setLang;setLang=function(l){_sl(l);sndLabel();if(window.__flyCap)__flyCap()};
 var lb=document.getElementById('lb');lb.onclick=function(){lb.classList.remove('on')};
 
 (function(){
@@ -331,5 +355,100 @@ var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{
 document.addEventListener('keydown',function(e){if(e.key=='Escape')lb.classList.remove('on');if(lb.classList.contains('on')){if(e.key=='ArrowRight')show(ci+1);if(e.key=='ArrowLeft')show(ci-1)}});
 })();
 </script>
+<script type="module">
+(async function(){
+var sec=document.getElementById('fly');
+try{
+var cv=document.getElementById('c3');
+var t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0;
+var THREE=await import('./lib/three.module.min.js');
+var W=function(){return cv.clientWidth},H=function(){return cv.clientHeight};
+var r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setClearColor(0x2a0710);
+var sc=new THREE.Scene();sc.fog=new THREE.Fog(0x2a0710,6,34);
+var cam=new THREE.PerspectiveCamera(55,1,.1,60);
+var items=[
+['img/shrine.webp',"The shrine, seen from the path",'gc1'],
+['img/p1.webp',"Black stone lingam with flowers",'c1'],
+['img/p4.webp',"Naga idol with red curtain behind",'c2'],
+['img/s2.webp',"The small shrine with a golden dome",'c3'],
+['img/mural.webp',"The wall mural at the temple",'gc2'],
+['img/p3.webp',"Trishul with damaru near the shrines",'c4'],
+['img/p2.webp',"Carved stone figure on a lion",'c5'],
+['img/s1.webp',"Lingam on a stone platform under bamboo shade",'c6']];
+var GAP=7,loader=new THREE.TextureLoader(),planes=[];
+items.forEach(function(it,i){
+ var g=new THREE.Group(),side=i%2?1:-1;
+ var ph=3.6;
+ loader.load(it[0],function(tx){
+  tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;
+  var asp=tx.image.width/tx.image.height,pw=ph*asp;
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tx,fog:true}));
+  var fr=new THREE.Mesh(new THREE.PlaneGeometry(pw+.28,ph+.28),new THREE.MeshBasicMaterial({color:0xd4a437,fog:true}));
+  fr.position.z=-.02;g.add(fr);g.add(m);
+  var sh=new THREE.Mesh(new THREE.PlaneGeometry(pw+.28,ph+.28),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35}));sh.position.set(.18*side*-1,-.18,-.08);g.add(sh);
+ });
+ g.userData={side:side,z:-(i+1)*GAP+2};
+ g.position.set(0,0,g.userData.z);sc.add(g);planes.push(g);
+});
+var END=-(items.length)*GAP-4;
+// gold dust
+var N=420,pg=new THREE.BufferGeometry(),pa=new Float32Array(N*3);
+for(var i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*16;pa[i*3+1]=(Math.random()-.5)*9;pa[i*3+2]=Math.random()*(END-6)+4}
+pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+var dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf3d27a,size:.045,transparent:true,opacity:.8,fog:true}));sc.add(dust);
+// trishul
+var gold=new THREE.MeshStandardMaterial({color:0xd9a93a,metalness:.9,roughness:.28,emissive:0x2a1500});
+var tr=new THREE.Group();
+var shaft=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,2.6,16),gold);tr.add(shaft);
+function prong(x,h,tilt){var p=new THREE.Mesh(new THREE.ConeGeometry(.09,h,16),gold);p.position.set(x,1.3+h/2-.05,0);p.rotation.z=tilt;return p}
+tr.add(prong(0,.9,0));
+var arc=new THREE.Mesh(new THREE.TorusGeometry(.38,.04,12,28,Math.PI),gold);arc.position.y=1.28;arc.rotation.z=Math.PI;tr.add(arc);
+[-.38,.38].forEach(function(x){var p=new THREE.Mesh(new THREE.ConeGeometry(.085,.75,16),gold);p.position.set(x,1.28+.3,0);tr.add(p)});
+var dm=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.2,20),gold);dm.position.y=.7;dm.rotation.z=Math.PI/2;tr.add(dm);
+var ring=new THREE.Mesh(new THREE.TorusGeometry(.18,.03,10,24),gold);ring.position.y=.2;tr.add(ring);
+cam.add(tr);sc.add(cam);
+sc.add(new THREE.HemisphereLight(0xffe2b0,0x3a0a14,1.1));
+var l1=new THREE.PointLight(0xffc766,18,14);l1.position.set(2,2,1);cam.add(l1);
+var l2=new THREE.PointLight(0xff6a3a,6,10);l2.position.set(-2,-1,1);cam.add(l2);
+function layout(){
+ var w=W(),h=H(),mob=w<700;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=mob?72:55;cam.updateProjectionMatrix();
+ tr.scale.setScalar(mob?.55:.7);tr.position.set(mob?1.05:2.55,mob?-1.35:-.4,-4.2);
+ planes.forEach(function(g){var s=g.userData.side;g.position.x=s*(mob?.35:2.7);g.rotation.y=-s*(mob?.1:.22);g.scale.setScalar(mob?.72:1)});
+}
+layout();addEventListener('resize',layout);
+var prog=0,tgt=0,mx=0,my=0,tmx=0,tmy=0,vis=true;
+function scrollP(){var b=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;tgt=Math.min(1,Math.max(0,-b.top/tot))}
+addEventListener('scroll',scrollP,{passive:true});scrollP();prog=tgt;
+addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(sec);
+var fcap=document.getElementById('fcap'),ftitle=document.getElementById('ftitle'),fbar=document.getElementById('fbar'),lastI=-1;
+function capText(i){var it=items[i];var te=(typeof T!=='undefined'&&lang==='te'&&T.te[it[2]]);return te||it[1]}
+window.__flyCap=function(){if(lastI>=0)fcap.textContent=capText(lastI)};
+var clock=new THREE.Clock();
+function frame(){
+ requestAnimationFrame(frame);if(!vis)return;
+ var tt=clock.getElapsedTime();
+ prog+=(tgt-prog)*.07;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+ var z=4+(END+8-4)*prog;cam.position.set(mx*.9+Math.sin(prog*9)*.12,-my*.5+Math.cos(prog*7)*.06,z);
+ cam.rotation.y=-mx*.12;cam.rotation.x=my*.06;
+ planes.forEach(function(g,i){g.position.y=Math.sin(tt*.6+i)*.07});
+ tr.rotation.y=tt*.9;tr.rotation.z=Math.sin(tt*.5)*.06;
+ var da=dust.geometry.attributes.position;for(var i=0;i<N;i++){da.array[i*3+1]+=Math.sin(tt+i)*.0007}da.needsUpdate=true;
+ ftitle.style.opacity=Math.max(0,1-prog*9);ftitle.style.transform='translateY('+(-prog*260)+'px) scale('+(1+prog*2)+')';
+ fbar.style.width=(prog*100)+'%';
+ // current plane
+ var idx=-1,best=99;planes.forEach(function(g,i){var d=Math.abs(g.position.z-(z-5.5));if(d<best){best=d;idx=i}});
+ var show=prog>.06&&best<3.6;
+ if(show&&idx!==lastI){lastI=idx;fcap.textContent=capText(idx)}
+ fcap.style.opacity=show?1:0;
+ r.render(sc,cam);
+}
+frame();
+document.body.classList.add('has3d');
+}catch(e){document.documentElement.classList.add('no3d');document.documentElement.setAttribute('data-err',String(e&&e.message||e))}
+})();
+</script>
+
 </body>
 </html>
