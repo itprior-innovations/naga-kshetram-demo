@@ -600,8 +600,8 @@ function snakeUpdate(tt,prog,mob){
  var he=SCV.getPoint(1);shead.position.set(he.x,he.y+.2,he.z+.16);shead.rotation.x=.3;shead.rotation.y=sw*.18;
  e1.position.set(he.x-.15,he.y+.27,he.z+.36);e2.position.set(he.x+.15,he.y+.27,he.z+.36);
  tg.visible=Math.sin(tt*4.5)>.4;tg.position.set(he.x,he.y+.14,he.z+.5);
- var tl=mob?{x:-2.0,y:2.0,s:.7}:{x:-6.4+Math.sin(prog*Math.PI*2)*.9,y:-3.7,s:1.1};
- snake.position.set(tl.x,tl.y,-12);snake.scale.setScalar(tl.s);snake.rotation.y=-.35+Math.sin(prog*6)*.25;
+ var tl=mob?{x:-.78,y:-1.35,s:.27}:{x:-6.4+Math.sin(prog*Math.PI*2)*.9,y:-3.7,s:1.1};
+ snake.position.set(tl.x,tl.y,mob?-4:-12);snake.scale.setScalar(tl.s);snake.rotation.y=-.35+Math.sin(prog*6)*.25;
  beads.forEach(function(g,i){g.rotation.z=Math.sin(tt*2.3+i*1.7)*.5*g.userData.q});
 }
 
