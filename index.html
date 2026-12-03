@@ -602,6 +602,10 @@ var tg=new THREE.Group(),tm=new THREE.MeshBasicMaterial({color:0xc2182b,fog:fals
 snake.position.set(-6,-3,-12);snake.rotation.x=.3;cam.add(snake);
 var SPT=[];for(var i=0;i<29;i++)SPT.push(new THREE.Vector3());var SCV=new THREE.CatmullRomCurve3(SPT,false,'centripetal');
 function snakeUpdate(tt,prog,mob){
+ if(cobra){var cs=mob?.95:6.2;var cx=mob?-.08+prog*.16:-5.0+prog*8.0;var cy=mob?-.15+Math.sin(tt*.9)*.01:-1.6;
+  cobra.position.set(cx,cy,mob?-1.2:-12);cobra.scale.setScalar(cs*(1+Math.sin(tt*1.1)*.015));cobra.rotation.y=(window.__ry!=null?window.__ry:.6+Math.sin(tt*.45)*1.3);cobra.rotation.z=Math.sin(tt*.9)*.03;
+  if(tongue){var fl=Math.sin(tt*3.2),ex=location.search.indexOf('tg')>0?1:fl>.55?Math.min(1,(fl-.55)*6):0;tongue.scale.set(1,1,Math.max(.001,ex));tongue.visible=ex>0}
+  beads.forEach(function(g,i){g.rotation.z=Math.sin(tt*2.3+i*1.7)*.5*g.userData.q});return}
  var ph=tt*1.8+prog*46,k=0,sw=Math.sin(tt*.8+prog*5);
  // body crawling along x with a travelling wave; head end at x=0
  for(var i=0;i<25;i++){var u=i/24,env=Math.min(1,(1-u)*4)*(.35+.65*Math.min(1,u*2.2)),w=Math.sin(u*Math.PI*5+ph);
@@ -619,6 +623,20 @@ function snakeUpdate(tt,prog,mob){
  beads.forEach(function(g,i){g.rotation.z=Math.sin(tt*2.3+i*1.7)*.5*g.userData.q});
 }
 
+var cobra=null,tongue=null;
+import('./lib/GLTFLoader.js').then(function(M){new M.GLTFLoader().load('lib/cobra.glb',function(g){var m=g.scene,bb=new THREE.Box3().setFromObject(m),ce=bb.getCenter(new THREE.Vector3());m.position.sub(ce);
+ var nose=null,hoodC=new THREE.Vector3(),hn=0;m.updateMatrixWorld(true);
+ m.traverse(function(o){if(!o.isMesh||!o.material)return;o.material.fog=false;if(o.material.name=='Authored cobra coat'){o.material.roughness=.5;o.material.envMapIntensity=.6;o.material.color.setRGB(.72,.66,.6)}if(o.material.name=='Keratin and moist nose')nose=o});
+ var nb=new THREE.Box3().setFromObject(nose),nc=nb.getCenter(new THREE.Vector3()),top=new THREE.Box3().setFromObject(m).max.y;
+ var w=new THREE.Group();w.add(m);
+ // forked tongue at the snout, pointing away from the body axis
+ var tm=new THREE.MeshStandardMaterial({color:0x5a0710,roughness:.4,fog:false}),tg=new THREE.Group();
+ var st=new THREE.Mesh(new THREE.CylinderGeometry(.0034,.0042,.07,6),tm);st.rotation.x=Math.PI/2;st.position.z=.035;tg.add(st);
+ [-1,1].forEach(function(sd){var p=new THREE.Mesh(new THREE.CylinderGeometry(.0006,.0032,.045,5),tm);p.rotation.x=Math.PI/2;p.rotation.z=0;var q=new THREE.Group();q.position.z=.07;q.rotation.y=sd*.45;p.position.z=.022;q.add(p);tg.add(q)});
+ var ang=Math.atan2(nc.x,nc.z);
+ var hold=new THREE.Group();hold.position.copy(nc);hold.rotation.y=window.__tg!=null?window.__tg:ang;hold.add(tg);w.add(hold);tongue=tg;
+ window.__cb={nc:nc.toArray(),ang:ang,top:top};
+ w.frustumCulled=false;cam.add(w);snake.visible=false;cobra=w},undefined,function(e){window.__cberr=String(e)})}).catch(function(e){window.__cberr=String(e)});
 cam.add(tr);sc.add(cam);
 sc.add(new THREE.HemisphereLight(0xffe2b0,0x3a0a14,1.1));var dl=new THREE.DirectionalLight(0xffe0a8,2.2);dl.position.set(-3,5,8);sc.add(dl);
 var l1=new THREE.PointLight(0xffc766,18,14);l1.position.set(2,2,1);cam.add(l1);
