@@ -287,8 +287,9 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
 <div class="kavi"></div>
 <footer>
   <div class="demo" data-k="fd">Demo page. Details are being confirmed with the temple.</div>
-  <div>Prepared by <a href="https://vizagupdates.com" target="_blank" rel="noopener">Vizag Updates</a> to show how a temple page can work.</div>
-  <div style="margin-top:6px">Photos taken at the temple by the Vizag Updates team.</div>
+  <div>A sample page to show how a temple page can work.</div>
+  <div style="margin-top:6px">Photos taken at the temple.</div>
+  <div style="margin-top:10px;font-size:12px;opacity:.7">Website by ITPrior Innovations</div>
 </footer>
 
 <button class="snd" id="snd" aria-pressed="false" data-k="snd">Temple sound: off</button>
@@ -345,7 +346,7 @@ var U=location.href.split('#')[0];
 document.getElementById('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent('Naga Kshetram, Jodugullapalem, Visakhapatnam: '+U),'_blank')};
 document.getElementById('cp').onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(U).then(function(){say(lang=='te'?'లింక్ కాపీ అయింది':'Link copied')},function(){say(U)})}else say(U)};
 document.getElementById('ics').onclick=function(){var d=new Date(),pad=function(n){return(n<10?'0':'')+n};var nx=new Date(d);while(nx.getDay()!=6)nx.setDate(nx.getDate()+1);var ds=nx.getFullYear()+pad(nx.getMonth()+1)+pad(nx.getDate());
-var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vizag Updates//Naga Kshetram//EN','BEGIN:VEVENT','UID:nk-visit-'+ds+'@vizagupdates.com','DTSTAMP:'+ds+'T000000Z','DTSTART;TZID=Asia/Kolkata:'+ds+'T090000','DTEND;TZID=Asia/Kolkata:'+ds+'T140000','RRULE:FREQ=WEEKLY;BYDAY=SA,SU,MO','SUMMARY:Guruvu garu visit at Naga Kshetram (unconfirmed timings)','LOCATION:Naga Kshetram\\, Jodugullapalem\\, Visakhapatnam','END:VEVENT','END:VCALENDAR'].join('\r\n');
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ITPrior Innovations//Naga Kshetram//EN','BEGIN:VEVENT','UID:nk-visit-'+ds+'@naga-kshetram-demo','DTSTAMP:'+ds+'T000000Z','DTSTART;TZID=Asia/Kolkata:'+ds+'T090000','DTEND;TZID=Asia/Kolkata:'+ds+'T140000','RRULE:FREQ=WEEKLY;BYDAY=SA,SU,MO','SUMMARY:Guruvu garu visit at Naga Kshetram (unconfirmed timings)','LOCATION:Naga Kshetram\\, Jodugullapalem\\, Visakhapatnam','END:VEVENT','END:VCALENDAR'].join('\r\n');
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='naga-kshetram-visit-days.ics';a.click();say(lang=='te'?'క్యాలెండర్ ఫైల్ సిద్ధం':'Calendar file ready')};
 var imgs=[].slice.call(document.querySelectorAll('.rail img')),ci=0,lbi=document.querySelector('#lb img');
 function show(i){ci=(i+imgs.length)%imgs.length;lbi.src=imgs[ci].src;lb.classList.add('on')}
