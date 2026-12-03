@@ -124,8 +124,8 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
 
 .prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#c9973a,#e8c97a);z-index:60}
 .kavi{height:16px;background:repeating-linear-gradient(90deg,#b3202f 0 26px,#f6ead0 26px 52px);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in,.rv.in{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}
 .hero .arch{will-change:transform}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
@@ -148,7 +148,7 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
 .rail figure{overflow:hidden}
 .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--maroon2);color:var(--gold2);border:1px solid var(--gold);padding:8px 18px;font-size:14px;opacity:0;transition:.3s;z-index:70;pointer-events:none}
 .toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker .track{animation:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.ticker .track{animation:none}}
 </style>
 </head>
 <body>
@@ -218,7 +218,7 @@ footer .demo{display:inline-block;border:1px solid #6a4a30;padding:6px 14px;marg
 
 <section class="gal" id="gallery">
   <div class="in">
-    <div class="head rv"><h2 data-k="g1">Gallery</h2><p data-k="g1p">Photos and films taken at the temple. Tap a photo to see it larger.</p></div>
+    <div class="head rv"><h2 data-k="g1">Gallery</h2><p data-k="g1p">Photos taken at the temple. Tap a photo to see it larger.</p></div>
     <div class="rail">
       <figure><img src="img/shrine.webp" alt="The Naga Kshetram shrine with a golden dome and a hill behind" loading="lazy"><figcaption data-k="gc1">The shrine, seen from the path</figcaption></figure>
       <figure><img src="img/mural.webp" alt="Wall mural reading Naga Kshetram in Telugu, with images of Shiva and Naga stones" loading="lazy"><figcaption data-k="gc2">The wall mural at the temple</figcaption></figure>
@@ -345,7 +345,8 @@ var lb=document.getElementById('lb');lb.onclick=function(){lb.classList.remove('
 
 (function(){
 var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},1800);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -5% 0px'});
 document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 var pg=document.getElementById('prog'),ar=document.querySelector('.hero .arch'),tk=false;
 window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;pg.style.width=(h>0?y/h*100:0)+'%';if(!rm&&ar&&y<900)ar.style.transform='translateY('+(y*.08)+'px)';tk=false})},{passive:true});
